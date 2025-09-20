@@ -1,0 +1,26 @@
+﻿@model MvcEmptyProject.Models.CustomerOrderViewModel
+@{
+    ViewData["Title"] = "Müşteri & Siparişler";
+}
+
+<h2>Müşteri</h2>
+<p><b>ID:</b> @Model.Customer.Id</p>
+<p><b>Ad:</b> @Model.Customer.FirstName</p>
+<p><b>Soyad:</b> @Model.Customer.LastName</p>
+<p><b>Email:</b> @Model.Customer.Email</p>
+
+<h2>Siparişler</h2>
+<table border="1" cellpadding="6">
+    <thead><tr><th>ID</th><th>Ürün</th><th>Fiyat</th><th>Adet</th></tr></thead>
+    <tbody>
+        @foreach (var o in Model.Orders)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.ProductName</td>
+                <td>@o.Price</td>
+                <td>@o.Quantity</td>
+            </tr>
+        }
+    </tbody>
+</table>
